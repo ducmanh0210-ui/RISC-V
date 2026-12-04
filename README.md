@@ -2,6 +2,7 @@
 Dự án xây dựng bộ xử lý RISC-V 32 bit bằng Verilog HDL, thực hiện tập lệnh theo yêu cầu của giảng viên. 
 ## Sơ đồ thiết kế hệ thống
 https://drive.google.com/file/d/1oDOUA7P-MPw1URmgXaPfZYah_MOEnYUW/view?usp=sharing
+
 https://app.diagrams.net/#G1oDOUA7P-MPw1URmgXaPfZYah_MOEnYUW#%7B%22pageId%22%3A%22page1%22%7D
 
 1. Thành viên nhóm
