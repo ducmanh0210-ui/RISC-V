@@ -1,13 +1,13 @@
 `timescale 1ns/1ps
 
-// Testbench cho imm_gen: so imm_out voi gia tri mong doi cua tung lenh mau.
+// Testbench cho imm_gen: so imm_o voi gia tri mong doi cua tung lenh mau.
 // Ma may cua lenh mau duoc tao bang script ma hoa doc lap, khong tinh tay.
 
 module tb_imm_gen;
 
     reg  [31:0] instr;
     reg  [2:0]  imm_sel_i;
-    wire [31:0] imm_out;
+    wire [31:0] imm_o;
 
     integer errors;
     integer total;
@@ -15,7 +15,7 @@ module tb_imm_gen;
     imm_gen dut (
         .instr_i   (instr[31:7]),
         .imm_sel_i (imm_sel_i),
-        .imm_out   (imm_out)
+        .imm_o   (imm_o)
     );
 
     task check;
@@ -28,10 +28,10 @@ module tb_imm_gen;
             imm_sel_i = t_sel;
             #10;
             total = total + 1;
-            if (imm_out !== expected) begin
+            if (imm_o !== expected) begin
                 errors = errors + 1;
-                $display("FAIL t=%0t %0s: instr=%h sel=%b imm_out=%h, mong doi %h",
-                         $time, name, t_instr, t_sel, imm_out, expected);
+                $display("FAIL t=%0t %0s: instr=%h sel=%b imm_o=%h, mong doi %h",
+                         $time, name, t_instr, t_sel, imm_o, expected);
             end
         end
     endtask
